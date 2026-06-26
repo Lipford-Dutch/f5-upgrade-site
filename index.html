@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>f5-upgrade · Zero-Touch TMOS Upgrade Automation</title>
+  <meta name="description" content="Zero-touch, resumable, HA-safe TMOS firmware upgrades for F5 BIG-IP — a hardened Python library driven by declarative Ansible orchestration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- ░░ NAV ░░ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">f5</span><span class="brand-name">upgrade</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#quickstart">Quick Start</a>
+      <a class="nav-cta" href="https://github.com/willyd61/f5-upgrade-site" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <!-- ░░ HERO ░░ -->
+  <section class="hero" id="top">
+    <div class="hero-glow"></div>
+    <div class="hero-inner reveal">
+      <div class="pill">⚡ Zero-Touch Network Automation</div>
+      <h1 class="hero-title">
+        Upgrade F5 BIG-IP fleets<br />
+        <span class="grad">without holding your breath.</span>
+      </h1>
+      <p class="hero-sub">
+        A hardened, resumable upgrade engine for TMOS — HA-safe ordering, durable
+        cross-reboot state, authenticated secrets, and declarative Ansible
+        orchestration. Maintenance windows that run themselves and recover when
+        the network blinks.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#quickstart">Get Started</a>
+        <a class="btn btn-ghost" href="https://github.com/willyd61/f5-upgrade-site" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>0</strong><span>manual reboots to babysit</span></div>
+        <div><strong>HA-safe</strong><span>standby-first, split-brain guarded</span></div>
+        <div><strong>Resumable</strong><span>survives mid-window interruptions</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ FEATURES ░░ -->
+  <section class="section" id="features">
+    <div class="section-head reveal">
+      <span class="eyebrow">Capabilities</span>
+      <h2>Engineered for the 2 a.m. change window</h2>
+      <p>Every feature exists to remove a way the upgrade can go wrong.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card-icon">♻️</div>
+        <h3>Durable Resume Engine</h3>
+        <p>A task queue persists to disk after every step. Kill it mid-upgrade, restart, and it resumes exactly where it left off — no re-running completed work.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">🔐</div>
+        <h3>Authenticated Secrets</h3>
+        <p>Credentials are sealed with Fernet (AES-128-CBC + HMAC) and PBKDF2 key derivation — versioned for rotation, written owner-only, never on a command line.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">🛰️</div>
+        <h3>HA-Safe Sequencing</h3>
+        <p>Live HA state drives ordering: standby upgrades first, active last, with a runtime guard that refuses to touch the active node out of turn.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">🔁</div>
+        <h3>Smart Reboot Polling</h3>
+        <p>A staged poller tracks TCP → web UI → REST → device-state recovery, handles multi-reboot upgrades, and won't proceed until the device is truly healthy.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">🔧</div>
+        <h3>Secure Transport</h3>
+        <p>Pure-Python SSH/SFTP keeps passwords in memory only. No <code>shell=True</code>, no secrets in the process table, strict host-key policy by default.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">📐</div>
+        <h3>Declarative Orchestration</h3>
+        <p>Idempotent Ansible roles wrap the tested library. Re-runs are no-ops; check-mode validates without touching a device; one source of truth, not logic copied into YAML.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ░░ ARCHITECTURE ░░ -->
+  <section class="section section-alt" id="architecture">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Orchestration up top. Tested logic underneath.</h2>
+      <p>Ansible decides <em>what</em> and <em>when</em>; the Python library knows <em>how</em>.</p>
+    </div>
+    <div class="arch reveal">
+      <div class="arch-layer">
+        <span class="arch-tag">Control Plane</span>
+        <div class="arch-nodes">
+          <div class="node">CI / CD</div>
+          <div class="node">Ansible Playbooks</div>
+          <div class="node">Vault Secrets</div>
+        </div>
+      </div>
+      <div class="arch-arrow">▼ consumes inventory &amp; intent</div>
+      <div class="arch-layer">
+        <span class="arch-tag">f5_upgrade Library</span>
+        <div class="arch-nodes">
+          <div class="node">task_engine</div>
+          <div class="node">secrets</div>
+          <div class="node">ssh</div>
+          <div class="node">software</div>
+          <div class="node">reboot_poller</div>
+        </div>
+      </div>
+      <div class="arch-arrow">▼ iControl REST · SSH/SFTP</div>
+      <div class="arch-layer">
+        <span class="arch-tag">F5 Data Plane</span>
+        <div class="arch-nodes">
+          <div class="node">LTM HA Pair</div>
+          <div class="node">LTM Standalone</div>
+          <div class="node">GTM / DNS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ QUICK START ░░ -->
+  <section class="section" id="quickstart">
+    <div class="section-head reveal">
+      <span class="eyebrow">Technical showcase</span>
+      <h2>From clone to validated upgrade in minutes</h2>
+      <p>Validate first. Upgrade unattended. Re-run safely.</p>
+    </div>
+    <div class="code-wrap reveal">
+      <div class="code-head">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="code-title">bash</span>
+      </div>
+<pre class="code"><code><span class="c"># 1 · Install the library + dev tooling</span>
+git clone https://github.com/willyd61/f5-upgrade-site.git
+cd f5-upgrade-site
+pip install -e ".[dev]"
+
+<span class="c"># 2 · Dry-run validation — no device changes, safe as a CI gate</span>
+cd ansible
+ansible-playbook playbooks/upgrade_ltm_ha.yml \
+  -e f5_validate_only=true --vault-password-file ~/.f5_vault_pass
+
+<span class="c"># 3 · Full zero-touch HA upgrade (standby-first, resumable)</span>
+ansible-playbook playbooks/upgrade_ltm_ha.yml \
+  --vault-password-file ~/.f5_vault_pass</code></pre>
+    </div>
+    <div class="qs-cta reveal">
+      <a class="btn btn-primary" href="https://github.com/willyd61/f5-upgrade-site" target="_blank" rel="noopener">Read the Docs on GitHub</a>
+    </div>
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <span class="brand-mark">f5</span><span class="brand-name">upgrade</span>
+        <p class="footer-tag">Zero-touch TMOS upgrade automation.</p>
+      </div>
+      <nav class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="https://github.com/willyd61/f5-upgrade-site" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="footer-fine">Built for network reliability engineering. Not affiliated with or endorsed by F5, Inc. “BIG-IP” and “TMOS” are trademarks of F5, Inc.</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
