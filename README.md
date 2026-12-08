@@ -1,6 +1,6 @@
 # f5-upgrade — Zero-Touch TMOS Upgrade Automation
 
-> **Live site:** https://willyd61.github.io/f5-upgrade-site/
+> **Live site:** https://lipford-dutch.github.io/f5-upgrade-site/
 
 Landing page for **f5-upgrade**, an engineering project that makes F5 BIG-IP
 (TMOS) firmware upgrades **unattended, resumable, and HA-safe**.
@@ -35,7 +35,7 @@ for access or a walkthrough.
 ## Local preview
 
 ```bash
-git clone https://github.com/willyd61/f5-upgrade-site.git
+git clone https://github.com/Lipford-Dutch/f5-upgrade-site.git
 cd f5-upgrade-site
 python -m http.server 8080   # → http://localhost:8080
 ```
